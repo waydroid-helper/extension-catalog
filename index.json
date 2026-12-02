@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-02T14:07:54Z",
+  "generated_at": "2026-12-02T14:17:20Z",
   "categories": [
     {
       "id": "arm_translation",
@@ -4844,6 +4844,70 @@
             "pre_remove": [],
             "post_remove": [],
             "notices": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "waydroid-desktop-ime",
+      "name": "Waydroid Desktop IME",
+      "category": "other",
+      "summary": "Use your Linux desktop input method in Android apps",
+      "description": "Type and select candidates in Android text fields with your desktop input method. Requires the embedded Waydroid Helper window with desktop IME support.",
+      "homepage": "https://github.com/waydroid-helper/waydroid-desktop-ime",
+      "tags": [
+        "keyboard",
+        "input-method"
+      ],
+      "provides": [
+        "waydroid-desktop-ime"
+      ],
+      "conflicts": [],
+      "legacy_names": [],
+      "legacy_variant_map": {},
+      "variants": [],
+      "releases": [
+        {
+          "id": "0.1.0",
+          "package_name": "waydroid-desktop-ime",
+          "version": "0.1.0",
+          "variant": null,
+          "path": "packages/waydroid-desktop-ime/versions/0.1.0",
+          "description": "Use your Linux desktop input method in Android apps",
+          "android_versions": [
+            "11",
+            "12",
+            "12L",
+            "13",
+            "14",
+            "15"
+          ],
+          "arch": [],
+          "created_at": 1796220764,
+          "files": [
+            "EXTENSION",
+            "hooks.yaml"
+          ],
+          "sources": {
+            "any": [
+              {
+                "filename": "waydroid-desktop-ime-0.1.0.apk",
+                "url": "https://github.com/waydroid-helper/waydroid-desktop-ime/releases/download/v0.1.0/waydroid-desktop-ime.apk",
+                "sha256": "3d3785e967c172c9e507be32db457f72128a0b9444c4b836aea76aa3c8e7ba89"
+              }
+            ]
+          },
+          "hooks": {
+            "props": {},
+            "pre_install": [],
+            "post_install": [],
+            "pre_upgrade": [],
+            "post_upgrade": [],
+            "pre_remove": [],
+            "post_remove": [],
+            "notices": {
+              "post_install": "In the embedded Waydroid Helper window, open More → Set up desktop input method… and choose Install and enable."
+            }
           }
         }
       ]
