@@ -1,0 +1,12 @@
+id: waydroid-desktop-ime
+name: Waydroid Desktop IME
+category: other
+summary: Use your Linux desktop input method in Android apps
+description: Type and select candidates in Android text fields with your desktop
+  input method. Requires the embedded Waydroid Helper window with desktop IME support.
+homepage: https://github.com/waydroid-helper/waydroid-desktop-ime
+tags:
+- keyboard
+- input-method
+provides:
+- waydroid-desktop-ime
