@@ -1,0 +1,11 @@
+name=waydroid-desktop-ime
+version=0.1.0
+description="Use your Linux desktop input method in Android apps"
+provides=("waydroid-desktop-ime")
+source=("${name}-${version}.apk::https://github.com/waydroid-helper/waydroid-desktop-ime/releases/download/v${version}/${name}.apk")
+sha256sums=("3d3785e967c172c9e507be32db457f72128a0b9444c4b836aea76aa3c8e7ba89")
+android_versions=("11" "12" "12L" "13" "14" "15")
+
+package() {
+    install -Dm644 "${name}-${version}.apk" "$pkgdir/system/app/WaydroidDesktopIME/WaydroidDesktopIME.apk"
+}
