@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-02T09:12:52Z",
+  "generated_at": "2026-12-02T14:07:54Z",
   "categories": [
     {
       "id": "arm_translation",
@@ -4755,6 +4755,52 @@
       "legacy_variant_map": {},
       "variants": [],
       "releases": [
+        {
+          "id": "0.0.2",
+          "package_name": "MockGPS",
+          "version": "0.0.2",
+          "variant": null,
+          "path": "packages/mockgps/versions/0.0.2",
+          "description": "Fake GPS location",
+          "android_versions": [
+            "13"
+          ],
+          "arch": [
+            "x86_64",
+            "arm64"
+          ],
+          "created_at": 1796220361,
+          "files": [
+            "EXTENSION"
+          ],
+          "sources": {
+            "x86_64": [
+              {
+                "filename": "MockGPS-0.0.2.zip",
+                "url": "https://github.com/ayasa520/waydroid_stuff/releases/download/0.0.2/x86_64.zip",
+                "sha256": "add5cdbd8a66c061893b6e1e050c13c2377fc38575cf84a1ee24e3ed2521e291"
+              }
+            ],
+            "arm64": [
+              {
+                "filename": "MockGPS-0.0.2.zip",
+                "url": "https://github.com/ayasa520/waydroid_stuff/releases/download/0.0.2/arm64.zip",
+                "sha256": "4b59d35e945a2ad98ebb45836e4fd98cc47ca8e2304721e1102040b51c9d2579"
+              }
+            ]
+          },
+          "hooks": {
+            "props": {},
+            "pre_install": [],
+            "post_install": [],
+            "pre_upgrade": [],
+            "post_upgrade": [],
+            "pre_remove": [],
+            "post_remove": [],
+            "notices": {}
+          },
+          "release_notes": "Location fixes now use the current Android guest UTC time."
+        },
         {
           "id": "0.0.1",
           "package_name": "MockGPS",
