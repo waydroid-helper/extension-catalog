@@ -1,0 +1,17 @@
+name=MockGPS
+version=0.0.2
+description="Fake GPS location"
+release_notes="Location fixes now use the current Android guest UTC time."
+provides=("gps")
+conflicts=("gps")
+source_x86_64=("${name}-${version}.zip::https://github.com/ayasa520/waydroid_stuff/releases/download/${version}/x86_64.zip")
+sha256sums_x86_64=("add5cdbd8a66c061893b6e1e050c13c2377fc38575cf84a1ee24e3ed2521e291")
+source_arm64=("${name}-${version}.zip::https://github.com/ayasa520/waydroid_stuff/releases/download/${version}/arm64.zip")
+sha256sums_arm64=("4b59d35e945a2ad98ebb45836e4fd98cc47ca8e2304721e1102040b51c9d2579")
+android_version=13
+arch=("x86_64" "arm64")
+
+package() {
+    mkdir -p "$pkgdir/vendor"
+    unzip "$srcdir/../${name}-${version}.zip" -d "$pkgdir/vendor"
+}
