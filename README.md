@@ -340,6 +340,7 @@ Overrides metadata extracted from `EXTENSION` and is **excluded** from `release.
 ### `hooks.yaml` (optional)
 
 - `props` — Key/value map of Waydroid properties (e.g., `qemu.hw.mainkeys: '1'`).
+- `seccomp_allow` — List of system calls this extension needs, for example `seccomp_allow: [reboot]`. Waydroid Helper records the matching deny rules when the first extension requests a call. It suspends those rules while any extension needs the call, including across Helper-managed profile rebuilds. Removing the last request restores only rules that Helper suspended from the original policy. Calls already allowed before installation stay allowed.
 - Lifecycle phases: `pre_install`, `post_install`, `pre_upgrade`, `post_upgrade`, `pre_remove`, `post_remove`. Each phase is a list of single-key action objects:
   - `rm_overlay_rw: [<path>, ...]`
   - `rm_data: [<path>, ...]`

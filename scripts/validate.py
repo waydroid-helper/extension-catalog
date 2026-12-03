@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -120,6 +121,11 @@ def validate_index(data: dict[str, Any]) -> list[str]:
                         errors.append(f"{eid}@{rid}: source missing checksum: {src.get('filename')}")
 
             hooks = rel.get("hooks") or {}
+            syscalls = hooks.get("seccomp_allow", [])
+            if not isinstance(syscalls, list) or not all(
+                isinstance(name, str) and re.fullmatch(r"[a-z_][a-z0-9_]*", name) for name in syscalls
+            ):
+                errors.append(f"{eid}@{rid}: seccomp_allow expects a list of syscall names")
             for phase in HOOK_PHASES:
                 for step in hooks.get(phase, []):
                     if not isinstance(step, dict) or len(step) != 1:

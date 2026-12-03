@@ -191,6 +191,8 @@ def normalize_hooks(hooks_raw: dict[str, Any] | None) -> dict[str, Any]:
     normalized: dict[str, Any] = {
         "props": {str(k): str(v) for k, v in props.items()},
     }
+    if "seccomp_allow" in raw:
+        normalized["seccomp_allow"] = raw["seccomp_allow"]
     for phase in HOOK_PHASES:
         normalized[phase] = list(raw.get(phase) or [])
     normalized["notices"] = {str(k): str(v) for k, v in notices.items()}

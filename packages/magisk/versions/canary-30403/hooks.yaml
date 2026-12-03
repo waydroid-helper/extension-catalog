@@ -1,3 +1,5 @@
+seccomp_allow:
+- reboot
 pre_install:
 - rm_apk:
   - com.topjohnwu.magisk
