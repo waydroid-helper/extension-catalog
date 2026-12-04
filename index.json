@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-02T14:40:26Z",
+  "generated_at": "2026-12-04T16:05:55Z",
   "categories": [
     {
       "id": "arm_translation",
@@ -3152,6 +3152,9 @@
           },
           "hooks": {
             "props": {},
+            "seccomp_allow": [
+              "reboot"
+            ],
             "pre_install": [
               {
                 "rm_overlay_rw": [
@@ -3265,6 +3268,9 @@
           },
           "hooks": {
             "props": {},
+            "seccomp_allow": [
+              "reboot"
+            ],
             "pre_install": [
               {
                 "rm_apk": [
@@ -3382,6 +3388,9 @@
           },
           "hooks": {
             "props": {},
+            "seccomp_allow": [
+              "reboot"
+            ],
             "pre_install": [
               {
                 "rm_apk": [
@@ -3499,6 +3508,9 @@
           },
           "hooks": {
             "props": {},
+            "seccomp_allow": [
+              "reboot"
+            ],
             "pre_install": [
               {
                 "rm_apk": [
@@ -3616,6 +3628,9 @@
           },
           "hooks": {
             "props": {},
+            "seccomp_allow": [
+              "reboot"
+            ],
             "pre_install": [
               {
                 "rm_apk": [
@@ -3733,6 +3748,9 @@
           },
           "hooks": {
             "props": {},
+            "seccomp_allow": [
+              "reboot"
+            ],
             "pre_install": [
               {
                 "rm_apk": [
@@ -3850,6 +3868,9 @@
           },
           "hooks": {
             "props": {},
+            "seccomp_allow": [
+              "reboot"
+            ],
             "pre_install": [
               {
                 "rm_apk": [
@@ -3968,6 +3989,9 @@
           },
           "hooks": {
             "props": {},
+            "seccomp_allow": [
+              "reboot"
+            ],
             "pre_install": [
               {
                 "rm_apk": [
