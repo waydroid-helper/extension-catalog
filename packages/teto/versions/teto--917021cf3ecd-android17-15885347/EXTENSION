@@ -1,0 +1,24 @@
+name=teto
+version=917021cf3ecd-android17-15885347
+description="Open-source ARM64-to-x86_64 translation based on Berberis"
+provides=("arm_translaton")
+conflicts=("arm_translaton")
+android_version=17
+arch=("x86_64")
+source_x86_64=("teto-917021cf3ecd-android17-15885347-x86_64.tar.zst::https://github.com/denialwm/droidloom/releases/download/packages/teto-917021cf3ecd-android17-15885347-x86_64.tar.zst")
+sha256sums_x86_64=("eb2610acc8cab63ca20d00f11d2a88d20c57507453af12a273fdaecba6a34428")
+
+package() {
+    local archive="$startdir/${name}-${version}-x86_64.tar.zst"
+    local extracted="$startdir/${name}-${version}-x86_64"
+
+    mkdir -p "$pkgdir/system"
+
+    if tar --zstd -tf "$archive" >/dev/null 2>&1; then
+        tar --zstd -xf "$archive" -C "$startdir"
+    else
+        zstd -dc "$archive" | tar -xf - -C "$startdir"
+    fi
+
+    cp -a "$extracted/system/." "$pkgdir/system/"
+}

@@ -1,0 +1,24 @@
+id: teto
+name: Teto
+category: arm_translation
+summary: Open-source ARM64-to-x86_64 translation based on Berberis
+description: Open-source ARM64-to-x86_64 translation based on Berberis for running
+  ARM/ARM64 Android apps on x86_64 Waydroid instances.
+homepage: https://github.com/denialwm/teto
+tags:
+- arm
+- x86_64
+- native-bridge
+provides:
+- arm_translation
+- teto
+conflicts:
+- arm_translation
+variants:
+- id: teto-a13
+  name: Teto Android 13
+  description: Built for Android 13 (LineageOS 20) with RegisterNatives and Vulkan 1.4 compatibility shims.
+  recommended: true
+- id: teto
+  name: Teto Android 17
+  description: Built for Android 17 (AOSP build CP2A.260605.016).
