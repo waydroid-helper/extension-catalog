@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-02T14:40:26Z",
+  "generated_at": "2026-12-07T04:54:27Z",
   "categories": [
     {
       "id": "arm_translation",
@@ -885,7 +885,8 @@
               "ro.berberis.flags": "android-mmap-noreserve",
               "ro.product.cpu.abilist": "x86_64,arm64-v8a,x86",
               "ro.product.cpu.abilist32": "x86",
-              "ro.product.cpu.abilist64": "x86_64,arm64-v8a"
+              "ro.product.cpu.abilist64": "x86_64,arm64-v8a",
+              "berberis.mode": "lite-translate-or-interpret"
             },
             "pre_install": [],
             "post_install": [],
@@ -932,7 +933,8 @@
               "ro.berberis.flags": "android-mmap-noreserve",
               "ro.product.cpu.abilist": "x86_64,arm64-v8a,x86",
               "ro.product.cpu.abilist32": "x86",
-              "ro.product.cpu.abilist64": "x86_64,arm64-v8a"
+              "ro.product.cpu.abilist64": "x86_64,arm64-v8a",
+              "berberis.mode": "lite-translate-or-interpret"
             },
             "pre_install": [],
             "post_install": [],
@@ -3152,6 +3154,9 @@
           },
           "hooks": {
             "props": {},
+            "seccomp_allow": [
+              "reboot"
+            ],
             "pre_install": [
               {
                 "rm_overlay_rw": [
@@ -3265,6 +3270,9 @@
           },
           "hooks": {
             "props": {},
+            "seccomp_allow": [
+              "reboot"
+            ],
             "pre_install": [
               {
                 "rm_apk": [
@@ -3382,6 +3390,9 @@
           },
           "hooks": {
             "props": {},
+            "seccomp_allow": [
+              "reboot"
+            ],
             "pre_install": [
               {
                 "rm_apk": [
@@ -3499,6 +3510,9 @@
           },
           "hooks": {
             "props": {},
+            "seccomp_allow": [
+              "reboot"
+            ],
             "pre_install": [
               {
                 "rm_apk": [
@@ -3616,6 +3630,9 @@
           },
           "hooks": {
             "props": {},
+            "seccomp_allow": [
+              "reboot"
+            ],
             "pre_install": [
               {
                 "rm_apk": [
@@ -3733,6 +3750,9 @@
           },
           "hooks": {
             "props": {},
+            "seccomp_allow": [
+              "reboot"
+            ],
             "pre_install": [
               {
                 "rm_apk": [
@@ -3850,6 +3870,9 @@
           },
           "hooks": {
             "props": {},
+            "seccomp_allow": [
+              "reboot"
+            ],
             "pre_install": [
               {
                 "rm_apk": [
@@ -3968,6 +3991,9 @@
           },
           "hooks": {
             "props": {},
+            "seccomp_allow": [
+              "reboot"
+            ],
             "pre_install": [
               {
                 "rm_apk": [
