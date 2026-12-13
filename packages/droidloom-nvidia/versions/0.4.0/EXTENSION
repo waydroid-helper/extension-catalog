@@ -5,7 +5,7 @@ provides=("nvidia-graphics")
 conflicts=("nvidia-graphics")
 android_version=13
 arch=("x86_64")
-source_x86_64=("waydroid-nvidia-android13-x86_64.tar.gz::https://github.com/ayasa520/droidloom-waydroid-patches/releases/download/v${version}/waydroid-nvidia-android13-x86_64.tar.gz")
+source_x86_64=("waydroid-nvidia-android13-x86_64.tar.gz::https://github.com/waydroid-helper/droidloom-waydroid-patches/releases/download/v${version}/waydroid-nvidia-android13-x86_64.tar.gz")
 sha256sums_x86_64=("d395bb5a2cf6848da69efc0e6c103e4cc8657b9eea32486bd2fcf87d40eadbed")
 
 package() {

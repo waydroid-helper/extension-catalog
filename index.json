@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-13T10:20:38Z",
+  "generated_at": "2026-12-13T10:22:34Z",
   "categories": [
     {
       "id": "arm_translation",
@@ -4796,7 +4796,7 @@
       "category": "other",
       "summary": "Forward Android graphics to an NVIDIA GPU through Droidloom.",
       "description": "Requires Waydroid Android 13 x86_64 with the x86 ABI enabled, vendor build eng.aleast.20261022.130727 and a Helper build with systemd user hooks. Helper v0.3.1 and v0.3.2 lack these hooks. The first graphics connection starts the host GPU server. Android reuses an existing render node or creates a private node when it detects a single NVIDIA render device. Multi-GPU systems require an existing render node in Waydroid.",
-      "homepage": "https://github.com/ayasa520/droidloom-waydroid-patches",
+      "homepage": "https://github.com/waydroid-helper/droidloom-waydroid-patches",
       "tags": [
         "graphics",
         "nvidia",
@@ -4834,7 +4834,7 @@
             "x86_64": [
               {
                 "filename": "waydroid-nvidia-android13-x86_64.tar.gz",
-                "url": "https://github.com/ayasa520/droidloom-waydroid-patches/releases/download/v0.4.0/waydroid-nvidia-android13-x86_64.tar.gz",
+                "url": "https://github.com/waydroid-helper/droidloom-waydroid-patches/releases/download/v0.4.0/waydroid-nvidia-android13-x86_64.tar.gz",
                 "sha256": "d395bb5a2cf6848da69efc0e6c103e4cc8657b9eea32486bd2fcf87d40eadbed"
               }
             ]

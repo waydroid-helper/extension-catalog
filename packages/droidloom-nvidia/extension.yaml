@@ -10,7 +10,7 @@ description: >-
   creates a private node when it detects a single NVIDIA render device.
   Multi-GPU systems require an existing render node in Waydroid.
 gpu_driver: nvidia
-homepage: https://github.com/ayasa520/droidloom-waydroid-patches
+homepage: https://github.com/waydroid-helper/droidloom-waydroid-patches
 tags:
 - graphics
 - nvidia
