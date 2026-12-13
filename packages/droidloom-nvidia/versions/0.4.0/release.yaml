@@ -1,0 +1,7 @@
+created_at: 1797157200
+release_notes: >-
+  Droidloom v0.4.0 improves native single-window rendering on systems
+  where an integrated GPU drives the display and NVIDIA renders Android.
+  It combines layers on NVIDIA before sharing the final frame and avoids
+  copying the previous frame back to the GPU. This update includes the
+  matching host server, Vulkan HAL and gralloc library.

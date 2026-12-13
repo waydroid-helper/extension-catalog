@@ -1,0 +1,25 @@
+name=droidloom-nvidia
+version=0.4.0
+description="Droidloom GPU forwarding for Waydroid on NVIDIA"
+provides=("nvidia-graphics")
+conflicts=("nvidia-graphics")
+android_version=13
+arch=("x86_64")
+source_x86_64=("waydroid-nvidia-android13-x86_64.tar.gz::https://github.com/ayasa520/droidloom-waydroid-patches/releases/download/v${version}/waydroid-nvidia-android13-x86_64.tar.gz")
+sha256sums_x86_64=("d395bb5a2cf6848da69efc0e6c103e4cc8657b9eea32486bd2fcf87d40eadbed")
+
+package() {
+    local bundle=waydroid-nvidia-android13-x86_64
+    local extracted="$srcdir/$bundle"
+    local documentation="$pkgdir/host/droidloom-nvidia"
+
+    tar -xzf "$startdir/$bundle.tar.gz" -C "$srcdir" \
+        "$bundle/guest/vendor" "$bundle/host" "$bundle/README.md" \
+        "$bundle/LICENSE" "$bundle/LICENSES" "$bundle/THIRD_PARTY.md"
+
+    cp -a "$extracted/guest/vendor" "$extracted/host" "$pkgdir/"
+    install -d "$documentation"
+    install -m644 "$extracted/README.md" "$extracted/LICENSE" "$extracted/THIRD_PARTY.md" "$documentation/"
+    cp -a "$extracted/LICENSES" "$documentation/"
+    chown -R 0:0 "$pkgdir"
+}
