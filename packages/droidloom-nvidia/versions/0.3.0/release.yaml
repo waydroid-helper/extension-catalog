@@ -1,0 +1,5 @@
+created_at: 1797131515
+release_notes: >-
+  Droidloom v0.3.0 discovers the DRM render node at Android startup.
+  Waydroid keeps control of its device mounts and gralloc device property.
+  Tested on a single NVIDIA GPU. Cross-GPU presentation is experimental.

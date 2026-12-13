@@ -193,6 +193,8 @@ def normalize_hooks(hooks_raw: dict[str, Any] | None) -> dict[str, Any]:
     }
     if "seccomp_allow" in raw:
         normalized["seccomp_allow"] = raw["seccomp_allow"]
+    if "systemd_user" in raw:
+        normalized["systemd_user"] = raw["systemd_user"]
     for phase in HOOK_PHASES:
         normalized[phase] = list(raw.get(phase) or [])
     normalized["notices"] = {str(k): str(v) for k, v in notices.items()}
@@ -331,6 +333,8 @@ def build_index() -> dict[str, Any]:
             "variants": variants,
             "releases": releases,
         }
+        if "gpu_driver" in ext_meta:
+            ext_obj["gpu_driver"] = ext_meta["gpu_driver"]
         extensions.append(ext_obj)
 
     cat_order = {c["id"]: c.get("order", 999) for c in categories}

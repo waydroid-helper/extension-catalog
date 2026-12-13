@@ -1,0 +1,21 @@
+id: droidloom-nvidia
+name: Droidloom NVIDIA
+category: other
+summary: Forward Android graphics to an NVIDIA GPU through Droidloom.
+description: >-
+  Requires Waydroid Android 13 x86_64 with the x86 ABI enabled, vendor build
+  eng.aleast.20261022.130727 and a Helper build with systemd user hooks.
+  Helper v0.3.1 and v0.3.2 lack these hooks. The first graphics connection
+  starts the host GPU server. Android reuses an existing render node or
+  creates a private node when it detects a single NVIDIA render device.
+  Multi-GPU systems require an existing render node in Waydroid.
+gpu_driver: nvidia
+homepage: https://github.com/ayasa520/droidloom-waydroid-patches
+tags:
+- graphics
+- nvidia
+- vulkan
+provides:
+- nvidia-graphics
+conflicts:
+- nvidia-graphics

@@ -63,6 +63,11 @@ def validate_index(data: dict[str, Any]) -> list[str]:
         if ext.get("category") not in cat_ids:
             errors.append(f"{eid}: unknown category {ext.get('category')!r}")
 
+        if "gpu_driver" in ext:
+            driver = ext["gpu_driver"]
+            if not isinstance(driver, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", driver):
+                errors.append(f"{eid}: gpu_driver expects a kernel driver name")
+
         for token in ext.get("provides", []) + ext.get("conflicts", []):
             if " " in token:
                 errors.append(f"{eid}: provides/conflicts token contains space: {token!r}")
@@ -126,6 +131,21 @@ def validate_index(data: dict[str, Any]) -> list[str]:
                 isinstance(name, str) and re.fullmatch(r"[a-z_][a-z0-9_]*", name) for name in syscalls
             ):
                 errors.append(f"{eid}@{rid}: seccomp_allow expects a list of syscall names")
+            systemd_user = hooks.get("systemd_user", {})
+            if not isinstance(systemd_user, dict) or systemd_user.keys() - {"link", "enable"}:
+                errors.append(f"{eid}@{rid}: systemd_user expects link and enable lists")
+            else:
+                units = []
+                for action, paths in systemd_user.items():
+                    if not isinstance(paths, list) or not all(
+                        isinstance(path, str) and re.fullmatch(r"host/[A-Za-z0-9_.-]+\.(service|socket)", path)
+                        for path in paths
+                    ):
+                        errors.append(f"{eid}@{rid}: systemd_user.{action} expects service or socket units under host/")
+                    else:
+                        units.extend(paths)
+                if len(units) != len(set(units)):
+                    errors.append(f"{eid}@{rid}: systemd_user unit paths must be unique")
             for phase in HOOK_PHASES:
                 for step in hooks.get(phase, []):
                     if not isinstance(step, dict) or len(step) != 1:

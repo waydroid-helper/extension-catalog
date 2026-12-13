@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-04T16:05:55Z",
+  "generated_at": "2026-12-13T03:16:54Z",
   "categories": [
     {
       "id": "arm_translation",
@@ -4789,6 +4789,84 @@
           }
         }
       ]
+    },
+    {
+      "id": "droidloom-nvidia",
+      "name": "Droidloom NVIDIA",
+      "category": "other",
+      "summary": "Forward Android graphics to an NVIDIA GPU through Droidloom.",
+      "description": "Requires Waydroid Android 13 x86_64 with the x86 ABI enabled, vendor build eng.aleast.20261022.130727 and a Helper build with systemd user hooks. Helper v0.3.1 and v0.3.2 lack these hooks. The first graphics connection starts the host GPU server. Android reuses an existing render node or creates a private node when it detects a single NVIDIA render device. Multi-GPU systems require an existing render node in Waydroid.",
+      "homepage": "https://github.com/ayasa520/droidloom-waydroid-patches",
+      "tags": [
+        "graphics",
+        "nvidia",
+        "vulkan"
+      ],
+      "provides": [
+        "nvidia-graphics"
+      ],
+      "conflicts": [
+        "nvidia-graphics"
+      ],
+      "legacy_names": [],
+      "legacy_variant_map": {},
+      "variants": [],
+      "releases": [
+        {
+          "id": "0.3.0",
+          "package_name": "droidloom-nvidia",
+          "version": "0.3.0",
+          "variant": null,
+          "path": "packages/droidloom-nvidia/versions/0.3.0",
+          "description": "Droidloom GPU forwarding for Waydroid on NVIDIA",
+          "android_versions": [
+            "13"
+          ],
+          "arch": [
+            "x86_64"
+          ],
+          "created_at": 1797131515,
+          "files": [
+            "EXTENSION",
+            "hooks.yaml"
+          ],
+          "sources": {
+            "x86_64": [
+              {
+                "filename": "waydroid-nvidia-android13-x86_64.tar.gz",
+                "url": "https://github.com/ayasa520/droidloom-waydroid-patches/releases/download/v0.3.0/waydroid-nvidia-android13-x86_64.tar.gz",
+                "sha256": "ed9cc5462bfc866cbd6471fec41c7064876ee24ef4ff05480f3263106b680468"
+              }
+            ]
+          },
+          "hooks": {
+            "props": {
+              "ro.hardware.gralloc": "minigbm_gbm_mesa",
+              "ro.hardware.egl": "angle",
+              "ro.hardware.vulkan": "droidloom"
+            },
+            "systemd_user": {
+              "link": [
+                "host/droidloom-waydroid.service"
+              ],
+              "enable": [
+                "host/droidloom-waydroid.socket"
+              ]
+            },
+            "pre_install": [],
+            "post_install": [],
+            "pre_upgrade": [],
+            "post_upgrade": [],
+            "pre_remove": [],
+            "post_remove": [],
+            "notices": {
+              "post_install": "Requires Android 13 x86_64 vendor eng.aleast.20261022.130727 and a Helper build with systemd user hooks. Helper v0.3.1 and v0.3.2 lack these hooks. Android init can create a private NVIDIA render node with mode 0666. Android processes can access the DRM driver directly. If Waydroid fails to start, remove this extension in Helper."
+            }
+          },
+          "release_notes": "Droidloom v0.3.0 discovers the DRM render node at Android startup. Waydroid keeps control of its device mounts and gralloc device property. Tested on a single NVIDIA GPU. Cross-GPU presentation is experimental."
+        }
+      ],
+      "gpu_driver": "nvidia"
     },
     {
       "id": "hidestatusbar",

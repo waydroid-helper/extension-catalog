@@ -169,6 +169,37 @@ props:
 
 For an example that uses lifecycle phases (`pre_install`, `post_install`, `pre_upgrade`, `post_upgrade`, `post_remove`), `cp_to_data`, and user-facing `notices`, see [`packages/magisk/versions/v31.1/hooks.yaml`](packages/magisk/versions/v31.1/hooks.yaml).
 
+#### Graphics extensions
+
+Add an optional `gpu_driver` field to `extension.yaml` to show the extension
+beside GPUs that use that kernel driver in Helper’s GPU selector.
+
+```yaml
+gpu_driver: nvidia
+```
+
+This field is display metadata. The extension manages any device setup it
+needs. Only properties listed under `props` are applied by the installer.
+
+#### systemd user units
+
+Use `systemd_user` to register units installed by the extension under `host/`.
+`link` makes a unit available to systemd. `enable` enables and starts a unit.
+For socket activation, link the service and enable the socket.
+
+```yaml
+systemd_user:
+  link:
+  - host/droidloom-waydroid.service
+  enable:
+  - host/droidloom-waydroid.socket
+```
+
+Helper lists these units in the installation confirmation. It runs the
+operations as the desktop user after unpacking the overlay and before resuming
+Waydroid. Upgrade and removal stop and unregister the previous units before
+their overlay files are replaced or removed.
+
 #### Multi-variant extensions: `minmicrog` (and `ndk_translation`)
 
 If an extension ships multiple editions or upstream branches, declare `variants` in `extension.yaml`. From [`packages/minmicrog/extension.yaml`](packages/minmicrog/extension.yaml):
