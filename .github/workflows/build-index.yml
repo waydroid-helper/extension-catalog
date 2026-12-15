@@ -46,8 +46,11 @@ jobs:
           python3 scripts/build_index.py
 
       - name: Validate index.json
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
         run: |
-          python3 scripts/validate.py
+          git show "$BASE:index.json" > "$RUNNER_TEMP/previous.json"
+          python3 scripts/validate.py --previous "$RUNNER_TEMP/previous.json"
 
       - name: Commit and push updated index.json
         if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'

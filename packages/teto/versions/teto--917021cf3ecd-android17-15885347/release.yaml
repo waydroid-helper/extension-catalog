@@ -1,1 +1,10 @@
 variant: teto
+min_helper: '0.3.4'
+settings:
+  - id: translation-mode
+    type: enum
+    property: berberis.mode
+    choices:
+      - lite-translate-or-interpret
+      - two-gear
+      - interpret-only
