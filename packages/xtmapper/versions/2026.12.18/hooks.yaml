@@ -1,0 +1,6 @@
+notices:
+  post_install: >
+    Restart Waydroid, open the emulator and choose XtMapper in Device settings → Input.
+    In XtMapper, use Waydroid input mode, allow overlays if prompted and enable
+    a profile with physical key bindings. Save edits before switching back to
+    Waydroid Helper, which closes XtMapper.

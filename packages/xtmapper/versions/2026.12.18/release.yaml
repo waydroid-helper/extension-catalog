@@ -1,0 +1,2 @@
+min_helper: '0.3.6'
+release_notes: Native Wayland preview from XtMapper commit c0e409be. Uses the Android package xtr.keymapper.debug.
