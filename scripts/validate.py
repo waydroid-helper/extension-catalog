@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import sys
@@ -30,7 +31,45 @@ HOOK_PHASES = (
 )
 
 
-def validate_index(data: dict[str, Any]) -> list[str]:
+def validate_settings(settings: Any, props: dict[str, str]) -> None:
+    def text(value: Any) -> bool:
+        return isinstance(value, str) and bool(value.strip()) and value.isprintable()
+
+    if not isinstance(settings, list) or not settings:
+        raise ValueError("settings must be a non-empty list")
+    ids, keys = set(), set()
+    for field in settings:
+        if not isinstance(field, dict) or set(field) - {"subtitle"} != {"id", "type", "property", "choices"}:
+            raise ValueError("expected id, type, property, choices and an optional subtitle")
+        name, key = field["id"], field["property"]
+        if not text(name) or not re.fullmatch(r"[A-Za-z0-9_-]+", name) or name in ids:
+            raise ValueError(f"invalid or duplicate setting id {name!r}")
+        if field["type"] != "enum":
+            raise ValueError(f"{name}: expected enum")
+        if "subtitle" in field and not text(field["subtitle"]):
+            raise ValueError(f"{name}: subtitle must be a non-empty line of plain text")
+        if not text(key) or not re.fullmatch(r"[A-Za-z0-9_.-]+", key) or key not in props or key.lower() in keys:
+            raise ValueError(f"{name}: property must refer to a unique key in hooks.props")
+        ids.add(name)
+        keys.add(key.lower())
+        choices = field["choices"]
+        if not isinstance(choices, list) or not choices:
+            raise ValueError(f"{name}: expected a non-empty list of choices")
+        values = set()
+        for value in choices:
+            if not text(value) or value.strip() != value or "%" in value or value in values:
+                raise ValueError(f"{name}: invalid or duplicate choice {value!r}")
+            values.add(value)
+        if props[key] not in values:
+            raise ValueError(f"{name}: hooks.props default for {key} must be one of the choices")
+
+
+def validate_index(data: dict[str, Any], previous: dict[str, Any] | None = None) -> list[str]:
+    legacy_releases = {
+        (ext["id"], rel["id"])
+        for ext in (previous or {}).get("extensions", [])
+        for rel in ext["releases"] if "min_helper" not in rel
+    }
     errors: list[str] = []
 
     if data.get("schema_version") != 2:
@@ -126,6 +165,18 @@ def validate_index(data: dict[str, Any]) -> list[str]:
                         errors.append(f"{eid}@{rid}: source missing checksum: {src.get('filename')}")
 
             hooks = rel.get("hooks") or {}
+            if "min_helper" in rel:
+                minimum = rel["min_helper"]
+                if not isinstance(minimum, str) or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", minimum):
+                    errors.append(f"{eid}@{rid}: min_helper expects a quoted X.Y.Z version")
+            elif "settings" in rel or (previous is not None and (eid, rid) not in legacy_releases):
+                errors.append(f"{eid}@{rid}: missing min_helper in release.yaml")
+            if "settings" in rel:
+                try:
+                    validate_settings(rel["settings"], hooks.get("props", {}))
+                except ValueError as exc:
+                    errors.append(f"{eid}@{rid}: settings: {exc}")
+
             syscalls = hooks.get("seccomp_allow", [])
             if not isinstance(syscalls, list) or not all(
                 isinstance(name, str) and re.fullmatch(r"[a-z_][a-z0-9_]*", name) for name in syscalls
@@ -170,7 +221,11 @@ def main() -> int:
         return 1
 
     data = json.loads(INDEX_FILE.read_text(encoding="utf-8"))
-    errors = validate_index(data)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--previous", type=Path, help="Published index used to identify historical releases")
+    args = parser.parse_args()
+    previous = json.loads(args.previous.read_text(encoding="utf-8")) if args.previous else None
+    errors = validate_index(data, previous)
     if errors:
         print(f"Validation FAILED with {len(errors)} error(s):", file=sys.stderr)
         for err in errors:

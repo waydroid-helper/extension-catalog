@@ -279,6 +279,10 @@ def build_release(
         "sources": parse_sources(script_meta),
         "hooks": normalize_hooks(hooks_raw),
     }
+    for key in ("min_helper", "settings"):
+        if key in release_overrides:
+            release_obj[key] = release_overrides[key]
+
     release_notes = release_overrides.get("release_notes") or script_meta.get("release_notes")
     if release_notes:
         release_obj["release_notes"] = str(release_notes)

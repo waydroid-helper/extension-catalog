@@ -14,7 +14,7 @@ This repository stores the extension catalog (schema v2) for **Waydroid Helper**
 │           └── <release-dir>/      # Self-contained, immutable directory per release
 │               ├── EXTENSION       # Required build script & release metadata
 │               ├── hooks.yaml      # Optional Waydroid props, lifecycle hooks & notices
-│               ├── release.yaml    # Optional metadata overrides (e.g. variant, release_notes)
+│               ├── release.yaml    # Minimum Helper version and release-specific metadata
 │               └── <assets...>     # Optional supporting files (.rc, .xml, .sh, ...)
 ├── scripts/
 │   ├── build_index.py              # Builds index.json from categories.yaml and packages/
@@ -32,7 +32,7 @@ This repository stores the extension catalog (schema v2) for **Waydroid Helper**
 | `packages/<id>/versions/<release-dir>/EXTENSION` | **Contributor** | Required in every release directory. |
 | `packages/<id>/versions/<release-dir>/hooks.yaml` | **Contributor** | Optional. Waydroid properties, lifecycle hooks, and user notices. |
 | `packages/<id>/versions/<release-dir>/<assets>` | **Contributor** | Optional files staged by `package()` (e.g., `.rc`, `.xml`, helper scripts). |
-| `packages/<id>/versions/<release-dir>/release.yaml` | **Contributor** | Optional. Required for multi-variant extensions (`variant`) or explicit metadata overrides. |
+| `packages/<id>/versions/<release-dir>/release.yaml` | **Contributor** | Required for new releases. Declares `min_helper`, optional settings and release overrides. |
 | `categories.yaml` | **Contributor** | Only edited when adding or modifying a top-level category. |
 | **`index.json`** | **CI** | **Do not edit or commit in PRs.** Automatically rebuilt and pushed on `main`. |
 | **New release `created_at`** | **CI** | Automatically derived from git commit history (`fetch-depth: 0`); omit from `release.yaml` for new releases. |
@@ -92,6 +92,8 @@ legacy_names:
 - `legacy_names` (and `legacy_variant_map`) are only for mapping extensions migrated from the legacy catalog format; **omit them for brand-new extensions**.
 
 #### 2. Create the initial release under `packages/<id>/versions/<version>/`
+
+Create a `release.yaml` with the minimum Helper version for this release, for example `min_helper: '0.3.4'`. See [the release metadata reference](#releaseyaml) for optional settings.
 
 Here is [`packages/hidestatusbar/versions/0.0.2/EXTENSION`](packages/hidestatusbar/versions/0.0.2/EXTENSION):
 
@@ -221,9 +223,10 @@ You can also mark a default variant with `recommended: true` (see [`packages/ndk
 
 For multi-variant extensions:
 - Name each release directory `versions/<variant>--<version>/` (e.g., [`packages/minmicrog/versions/standard--20250820/`](packages/minmicrog/versions/standard--20250820/)).
-- Add a `release.yaml` specifying the variant ID (or set `variant=<id>` in `EXTENSION`):
+- Set the variant ID in that release’s `release.yaml`:
   ```yaml
   variant: standard
+  min_helper: '0.3.4'
   ```
 - `scripts/build_index.py` computes the release `id` as `<variant>/<version>` (e.g., `standard/20250820`), and `scripts/validate.py` verifies that every release matches a declared variant.
 
@@ -239,9 +242,9 @@ Treat existing `versions/<release-dir>/` directories as **immutable**. To publis
    ```bash
    cp -r packages/hidestatusbar/versions/0.0.2 packages/hidestatusbar/versions/0.0.3
    ```
-   If you copied from an older release whose `release.yaml` only contained a historical `created_at`, remove `release.yaml` so CI derives `created_at` from your commit:
+   Replace the historical timestamp with the minimum supported Helper version. CI derives the new timestamp from your commit.
    ```bash
-   rm -f packages/hidestatusbar/versions/0.0.3/release.yaml
+   printf "%s\n" "min_helper: '0.3.4'" > packages/hidestatusbar/versions/0.0.3/release.yaml
    ```
 2. Update `packages/hidestatusbar/versions/0.0.3/EXTENSION` with the new version, URL, checksum(s), and any changed metadata. Here is the actual diff between [`0.0.2/EXTENSION`](packages/hidestatusbar/versions/0.0.2/EXTENSION) and [`0.0.3/EXTENSION`](packages/hidestatusbar/versions/0.0.3/EXTENSION):
    ```diff
@@ -267,7 +270,7 @@ Treat existing `versions/<release-dir>/` directories as **immutable**. To publis
 1. Copy the entire previous release directory so `hooks.yaml` and supporting assets remain self-contained in the new release:
    ```bash
    cp -r packages/smartdock/versions/1.13.0 packages/smartdock/versions/1.14.2
-   rm -f packages/smartdock/versions/1.14.2/release.yaml
+   printf "%s\n" "min_helper: '0.3.4'" > packages/smartdock/versions/1.14.2/release.yaml
    ```
    This carries over `hooks.yaml`, `permissions_cu.axel.smartdock.xml`, and `smartdock.rc` into `1.14.2/`.
 2. Update `EXTENSION` (and any changed assets or hooks). Here is the actual diff between [`1.13.0/EXTENSION`](packages/smartdock/versions/1.13.0/EXTENSION) and [`1.14.2/EXTENSION`](packages/smartdock/versions/1.14.2/EXTENSION):
@@ -295,6 +298,7 @@ Treat existing `versions/<release-dir>/` directories as **immutable**. To publis
 2. Keep `variant: standard` in `packages/minmicrog/versions/standard--20251015/release.yaml` (and remove `created_at` so CI assigns it from git history):
    ```yaml
    variant: standard
+   min_helper: '0.3.4'
    ```
 3. Update `EXTENSION`. Here is the actual diff between [`standard--20250820/EXTENSION`](packages/minmicrog/versions/standard--20250820/EXTENSION) and [`standard--20251015/EXTENSION`](packages/minmicrog/versions/standard--20251015/EXTENSION):
    ```diff
@@ -320,8 +324,9 @@ Before opening a pull request, you can run the exact same checks that CI runs:
 
 ```bash
 python3 -m pip install pyyaml
+git show origin/main:index.json > /tmp/previous-catalog.json
 python3 scripts/build_index.py
-python3 scripts/validate.py
+python3 scripts/validate.py --previous /tmp/previous-catalog.json
 ```
 
 After verifying `Validation PASSED` (and optionally inspecting your entry in `index.json`), **discard the local changes to `index.json`** before committing so CI handles it cleanly on merge:
@@ -359,14 +364,41 @@ Then commit only your changes under `packages/` (and `categories.yaml`, if appli
 - `variant` / `release_notes` — Optional (can alternatively be set in `release.yaml`).
 - `package()` — Shell function staging the extension into `$pkgdir` (using `$srcdir`, `$startdir`, `$CARCH`, `$SDK` as needed).
 
-### `release.yaml` (optional)
+### `release.yaml`
 
 Overrides metadata extracted from `EXTENSION` and is **excluded** from `release.files` in `index.json`:
 
+- `min_helper` — Minimum Waydroid Helper version as a quoted `X.Y.Z` string. CI compares extension and release IDs with the published index. Only historical releases without this field may omit it.
+- `settings` — Optional list of enum fields for this exact release and variant. Requires `min_helper`.
 - `variant` — Required on every release of a multi-variant extension (unless set in `EXTENSION`); forbidden on non-variant extensions.
 - `release_notes` — Optional changelog or notes for this release.
 - `version`, `android_versions`, `arch`, `description` — Optional overrides.
 - `created_at` — Optional integer Unix timestamp override; **omit for new releases** so CI derives it from git history.
+
+Helper 0.3.4 and later check the minimum before offering installation. Older v2 clients ignore these two fields and still apply `hooks.yaml`. Keep the defaults usable on their own. The version check cannot protect an older client that does not implement it.
+
+For example, the Teto Android 13 release declares a dropdown in `release.yaml`:
+
+```yaml
+variant: teto-a13
+min_helper: '0.3.4'
+settings:
+  - id: translation-mode
+    type: enum
+    property: berberis.mode
+    choices:
+      - lite-translate-or-interpret
+      - two-gear
+      - interpret-only
+```
+
+The dropdown displays the property name and its literal choice values. Each field can include an optional `subtitle` next to `property`, for example `subtitle: 'How Berberis executes guest code'`. Helper displays this plain text below the property name as supplied by the release. Omit it for a single-line row.
+
+The default is the existing `props` entry in `hooks.yaml`, here `berberis.mode: lite-translate-or-interpret`. Each field needs a unique ID and a distinct property already present in that file. Waydroid treats property names as case-insensitive in its configuration. Choice values must be distinct, printable, nonempty strings without surrounding whitespace or percent signs. Quote numbers and booleans. Include the default among the choices.
+
+Helper saves the selected values as privileged options in the `[properties]` section of `waydroid.cfg` and runs `waydroid upgrade -o` once to apply them. If Waydroid is running, Helper asks for confirmation before saving because the upgrade restarts the container.
+
+Helper snapshots the fields at installation. Keep the same ID and property to preserve a still-valid choice on a same-variant upgrade. Switching variants uses the target defaults. Omitting `settings` gives the release no configuration UI.
 
 ### `hooks.yaml` (optional)
 

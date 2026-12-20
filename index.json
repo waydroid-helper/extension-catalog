@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-20T05:56:17Z",
+  "generated_at": "2026-12-20T06:13:14Z",
   "categories": [
     {
       "id": "arm_translation",
@@ -895,7 +895,20 @@
             "pre_remove": [],
             "post_remove": [],
             "notices": {}
-          }
+          },
+          "min_helper": "0.3.4",
+          "settings": [
+            {
+              "id": "translation-mode",
+              "type": "enum",
+              "property": "berberis.mode",
+              "choices": [
+                "lite-translate-or-interpret",
+                "two-gear",
+                "interpret-only"
+              ]
+            }
+          ]
         },
         {
           "id": "teto-a13/v1.0.0",
@@ -943,7 +956,20 @@
             "pre_remove": [],
             "post_remove": [],
             "notices": {}
-          }
+          },
+          "min_helper": "0.3.4",
+          "settings": [
+            {
+              "id": "translation-mode",
+              "type": "enum",
+              "property": "berberis.mode",
+              "choices": [
+                "lite-translate-or-interpret",
+                "two-gear",
+                "interpret-only"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -4825,7 +4851,7 @@
           "arch": [
             "x86_64"
           ],
-          "created_at": 1797746157,
+          "created_at": 1797747194,
           "files": [
             "EXTENSION",
             "hooks.yaml"
