@@ -1,0 +1,16 @@
+props:
+  ro.hardware.gralloc: minigbm_gbm_mesa
+  ro.hardware.egl: angle
+  ro.hardware.vulkan: droidloom
+systemd_user:
+  link:
+  - host/droidloom-waydroid.service
+  enable:
+  - host/droidloom-waydroid.socket
+notices:
+  post_install: >-
+    Requires Android 13 x86_64 vendor eng.aleast.20261022.130727 and a
+    Helper build with systemd user hooks. Helper v0.3.1 and v0.3.2
+    lack these hooks. Android init can create a private NVIDIA render
+    node with mode 0666. Android processes can access the DRM driver
+    directly. If Waydroid fails to start, remove this extension in Helper.

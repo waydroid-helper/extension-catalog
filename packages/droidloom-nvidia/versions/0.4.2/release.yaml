@@ -1,0 +1,6 @@
+release_notes: >-
+  Droidloom v0.4.2 fixes the grid pattern that could appear when rotating
+  the camera in Zenless Zone Zero and retains the depth fix for Genshin
+  Impact. The NVIDIA GPU server now preserves depth data when a later
+  render pass can read it. This works with native Vulkan and ANGLE
+  without per-game settings.
