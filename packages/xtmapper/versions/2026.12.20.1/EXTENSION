@@ -1,0 +1,30 @@
+name=xtmapper
+version=2026.12.20.1
+description="Native Wayland key mapping for the embedded emulator"
+provides=("xtmapper")
+android_versions=("11" "12" "12L" "13" "14" "15" "16")
+arch=("x86_64" "arm64" "x86" "arm")
+# Upstream nightly c0e409be7a04b6816ed18581480102d38db097aa. Keep the digest
+# pinned to the reviewed build even when the upstream nightly tag moves.
+source=("${name}-${version}.apk::https://github.com/Xtr126/XtMapper/releases/download/nightly/XtMapper-nightly-debug.apk")
+sha256sums=("6e89bc200789025b7a761e42db8177ba05a8936436e830410be12c7404f05448")
+
+package() {
+    local apk="$startdir/$name-$version.apk" app="$pkgdir/system/app/XtMapper" abi
+    case "$CARCH" in
+        x86_64|x86) abi="$CARCH" ;;
+        arm64) abi=arm64-v8a ;;
+        arm) abi=armeabi-v7a ;;
+        *) return 1 ;;
+    esac
+
+    # Android expects preinstalled apps' native libraries in lib/<ISA>.
+    install -Dm644 "$apk" "$app/XtMapper.apk"
+    install -Dm644 "$startdir/xtprofiles.dex" "$pkgdir/system/framework/wdh-xtprofiles.dex"
+    unzip -q "$apk" "lib/$abi/*.so" -d "$srcdir"
+    test -f "$srcdir/lib/$abi/libxtmapper_wayland.so"
+    install -dm755 "$app/lib/$CARCH"
+    install -m644 "$srcdir/lib/$abi/"*.so "$app/lib/$CARCH/"
+    sed "s/@ISA@/$CARCH/g" "$startdir/xtmapper.rc" > "$srcdir/xtmapper.rc"
+    install -Dm644 "$srcdir/xtmapper.rc" "$pkgdir/system/etc/init/xtmapper.rc"
+}

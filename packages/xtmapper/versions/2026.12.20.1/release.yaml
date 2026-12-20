@@ -1,0 +1,2 @@
+min_helper: '0.3.6'
+release_notes: Profile editor v2 follows the active Android user and app binding, preserves original profiles, and rolls back failed imports.
