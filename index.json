@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-13T10:22:34Z",
+  "generated_at": "2026-12-20T05:56:17Z",
   "categories": [
     {
       "id": "arm_translation",
@@ -4812,6 +4812,59 @@
       "legacy_variant_map": {},
       "variants": [],
       "releases": [
+        {
+          "id": "0.4.2",
+          "package_name": "droidloom-nvidia",
+          "version": "0.4.2",
+          "variant": null,
+          "path": "packages/droidloom-nvidia/versions/0.4.2",
+          "description": "Droidloom GPU forwarding for Waydroid on NVIDIA",
+          "android_versions": [
+            "13"
+          ],
+          "arch": [
+            "x86_64"
+          ],
+          "created_at": 1797746157,
+          "files": [
+            "EXTENSION",
+            "hooks.yaml"
+          ],
+          "sources": {
+            "x86_64": [
+              {
+                "filename": "waydroid-nvidia-android13-x86_64.tar.gz",
+                "url": "https://github.com/waydroid-helper/droidloom-waydroid-patches/releases/download/v0.4.2/waydroid-nvidia-android13-x86_64.tar.gz",
+                "sha256": "c5590e7b3e165a7ab1a44ee3741e6fa8f566885ac1201abf545fb998dab7c4d8"
+              }
+            ]
+          },
+          "hooks": {
+            "props": {
+              "ro.hardware.gralloc": "minigbm_gbm_mesa",
+              "ro.hardware.egl": "angle",
+              "ro.hardware.vulkan": "droidloom"
+            },
+            "systemd_user": {
+              "link": [
+                "host/droidloom-waydroid.service"
+              ],
+              "enable": [
+                "host/droidloom-waydroid.socket"
+              ]
+            },
+            "pre_install": [],
+            "post_install": [],
+            "pre_upgrade": [],
+            "post_upgrade": [],
+            "pre_remove": [],
+            "post_remove": [],
+            "notices": {
+              "post_install": "Requires Android 13 x86_64 vendor eng.aleast.20261022.130727 and a Helper build with systemd user hooks. Helper v0.3.1 and v0.3.2 lack these hooks. Android init can create a private NVIDIA render node with mode 0666. Android processes can access the DRM driver directly. If Waydroid fails to start, remove this extension in Helper."
+            }
+          },
+          "release_notes": "Droidloom v0.4.2 fixes the grid pattern that could appear when rotating the camera in Zenless Zone Zero and retains the depth fix for Genshin Impact. The NVIDIA GPU server now preserves depth data when a later render pass can read it. This works with native Vulkan and ANGLE without per-game settings."
+        },
         {
           "id": "0.4.0",
           "package_name": "droidloom-nvidia",
