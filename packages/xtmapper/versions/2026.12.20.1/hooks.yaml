@@ -1,0 +1,6 @@
+notices:
+  post_install: >
+    Restart Waydroid and choose XtMapper under Device settings → Input.
+    Allow overlays if prompted. Open a game and press F1 to edit its XtMapper controls.
+  post_upgrade: >
+    Restart Waydroid to enable the XtMapper editor. Open a game and press F1 to edit its controls.
