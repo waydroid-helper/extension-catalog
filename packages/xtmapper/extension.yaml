@@ -1,4 +1,3 @@
-# The xtprofiles.dex release assets are built in the separate xtmapper-tools repository.
 id: xtmapper
 name: XtMapper
 category: other
@@ -6,10 +5,9 @@ summary: Map keyboard and mouse input to Android touches in the emulator
 description: >
   Use XtMapper's native Wayland capture in the embedded Waydroid Helper window.
   Restart Waydroid after installation, then choose XtMapper in Device settings
-  → Input. With the latest extension, open a game and press F1 to edit its
-  keyboard and mouse controls. Saving imports and binds the XtMapper profile
-  to that app. Helper and XtMapper use separate profiles and only one mapper
-  can be active at a time.
+  → Input. Open a game and press F1 to edit its keyboard and mouse controls.
+  Saving imports and binds the XtMapper profile to that app. Helper and
+  XtMapper use separate profiles and only one mapper can be active at a time.
   This preview installs the upstream debug APK as a system app. Its launcher
   opens the Waydroid socket as root, then runs the input service as Android shell.
 homepage: https://github.com/Xtr126/XtMapper
