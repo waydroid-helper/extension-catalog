@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-20T06:14:06Z",
+  "generated_at": "2026-12-21T11:44:09Z",
   "categories": [
     {
       "id": "arm_translation",
@@ -5276,6 +5276,86 @@
               "post_install": "In the embedded Waydroid Helper window, open More → Set up desktop input method… and choose Install and enable."
             }
           }
+        }
+      ]
+    },
+    {
+      "id": "xtmapper",
+      "name": "XtMapper",
+      "category": "other",
+      "summary": "Map keyboard and mouse input to Android touches in the emulator",
+      "description": "Use XtMapper's native Wayland capture in the embedded Waydroid Helper window. Restart Waydroid after installation, then choose XtMapper in Device settings → Input. Open a game and press F1 to edit its keyboard and mouse controls. Saving imports and binds the XtMapper profile to that app. Helper and XtMapper use separate profiles and only one mapper can be active at a time. This preview installs the upstream debug APK as a system app. Its launcher opens the Waydroid socket as root, then runs the input service as Android shell.\n",
+      "homepage": "https://github.com/Xtr126/XtMapper",
+      "tags": [
+        "keyboard",
+        "mouse",
+        "gaming"
+      ],
+      "provides": [
+        "xtmapper"
+      ],
+      "conflicts": [],
+      "legacy_names": [],
+      "legacy_variant_map": {},
+      "variants": [],
+      "releases": [
+        {
+          "id": "2026.12.20.1",
+          "package_name": "xtmapper",
+          "version": "2026.12.20.1",
+          "variant": null,
+          "path": "packages/xtmapper/versions/2026.12.20.1",
+          "description": "Native Wayland key mapping for the embedded emulator",
+          "android_versions": [
+            "11",
+            "12",
+            "12L",
+            "13",
+            "14",
+            "15",
+            "16"
+          ],
+          "arch": [
+            "x86_64",
+            "arm64",
+            "x86",
+            "arm"
+          ],
+          "created_at": 1797853433,
+          "files": [
+            "EXTENSION",
+            "hooks.yaml",
+            "xtmapper.rc"
+          ],
+          "sources": {
+            "any": [
+              {
+                "filename": "xtmapper-2026.12.20.1.apk",
+                "url": "https://github.com/Xtr126/XtMapper/releases/download/nightly/XtMapper-nightly-debug.apk",
+                "sha256": "6e89bc200789025b7a761e42db8177ba05a8936436e830410be12c7404f05448"
+              },
+              {
+                "filename": "xtprofiles.dex",
+                "url": "https://github.com/waydroid-helper/xtmapper-tools/releases/download/v2026.12.20.1/xtprofiles.dex",
+                "sha256": "f76fd31a439eb4d68b1c990f046a3f48234abe7c8912f0887def6547745a9079"
+              }
+            ]
+          },
+          "hooks": {
+            "props": {},
+            "pre_install": [],
+            "post_install": [],
+            "pre_upgrade": [],
+            "post_upgrade": [],
+            "pre_remove": [],
+            "post_remove": [],
+            "notices": {
+              "post_install": "Restart Waydroid and choose XtMapper under Device settings → Input. Allow overlays if prompted. Open a game and press F1 to edit its XtMapper controls.\n",
+              "post_upgrade": "Restart Waydroid to enable the XtMapper editor. Open a game and press F1 to edit its controls.\n"
+            }
+          },
+          "min_helper": "0.3.6",
+          "release_notes": "Profile editor v2 follows the active Android user and app binding, preserves original profiles, and rolls back failed imports."
         }
       ]
     }
